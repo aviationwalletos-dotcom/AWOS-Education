@@ -3,9 +3,14 @@
 import { lazy } from 'react'
 import type React from 'react'
 
+const phak = lazy(() => import('./features/ppl/PhakChapter'))
 const g1000 = lazy(() => import('./features/g1000/G1000Trainer'))
 
 export const SCREENS: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
+  // PPL 이론과정 — 한국어 교재가 있는 장만 올린다(public/courses/ppl/phak-XX.html)
+  'ppl/ch02': phak,
+  'ppl/ch04': phak,
+  'ppl/ch05': phak,
   // G1000 과제(Fix-to-Fix · Holding Entry · 래디얼 인터셉트 · DME Arc · 통합 과제)는 트레이너 안에서 고른다
   'g1000/pfd': g1000,
   'g1000/fix-to-fix': g1000,

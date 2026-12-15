@@ -225,3 +225,96 @@ html {
   :root { --us-screen: 1; --us-simple: 1; }
 }
 .no-ui-scale { --us: 1; }
+
+/* ── AWOS 신UI(v902) — 앱 src/index.css 의 menu-flat · 직각 정돈을 그대로 옮김 ─────────────── */
+.menu-flat {
+  margin: 0 -12px;
+  padding: 0 !important;
+}
+.menu-flat .awos-nav-item,
+.menu-flat .awos-nav-group {
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 0 14px 0 16px;
+  border-bottom: 1px solid #eef2f6;
+  border-radius: 0;
+}
+.menu-flat .awos-nav-item {
+  color: #0f172a;
+  font-size: 14.5px;
+}
+.menu-flat .menu-group .awos-nav-item {
+  padding-left: 28px !important;
+}
+.menu-flat .menu-group > div {
+  gap: 0;
+}
+.menu-flat .awos-nav-group {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 800;
+}
+.menu-flat .awos-nav-item[aria-selected='true'],
+.menu-flat .awos-nav-item[aria-current='page'] {
+  border-bottom-color: #2563eb;
+  color: #ffffff;
+}
+.menu-flat .tablet-nav-sec,
+.menu-flat .tablet-nav-kid {
+  padding-left: 40px;
+}
+/* 메뉴가 화면보다 길어지면(세부 메뉴를 펼쳤을 때) 가운데 목록만 스크롤한다 — 맨 위 로고 · 맨 아래 계정은 늘 보인다 */
+@media (min-width: 1024px) {
+  .menu-rail-layout:not(.menu-rail-layout--drawer) > .menu-rail {
+    max-height: var(--rail-max, none);
+  }
+  .menu-rail-layout:not(.menu-rail-layout--drawer) > .menu-rail > div {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+html.awos-square {
+  --awos-r: 3px;
+}
+html.awos-square
+  :is(
+    [class*='rounded-['],
+    [class~='rounded'],
+    [class*='rounded-sm'],
+    [class*='rounded-md'],
+    [class*='rounded-lg'],
+    [class*='rounded-xl'],
+    [class*='rounded-2xl'],
+    [class*='rounded-3xl'],
+    [class*='rounded-card'],
+    [class*='rounded-control'],
+    [class*='rounded-t-'],
+    [class*='rounded-b-'],
+    [class*='rounded-l-'],
+    [class*='rounded-r-'],
+    [class*='rounded-tl-'],
+    [class*='rounded-tr-'],
+    [class*='rounded-bl-'],
+    [class*='rounded-br-'],
+    .awos-card,
+    .awos-inset,
+    .awos-seg,
+    .awos-seg button,
+    .awos-btn-line,
+    .awos-divider-label,
+    .awos-back-toast,
+    .fleet-pin-label,
+    .adsb-pin-label
+  ) {
+  border-radius: var(--awos-r) !important;
+}
+html.awos-square .leaflet-tooltip:not(.sigmet-label):not(.ty-label),
+html.awos-square button[aria-label='새로고침']:not(.awos-refresh-free) {
+  border-radius: var(--awos-r) !important;
+}
+/* 글자가 든 알약(rounded-full + 좌우 여백)도 같은 모서리로 */
+html.awos-square [class*='rounded-full'][class*='px-'] {
+  border-radius: var(--awos-r) !important;
+}
+

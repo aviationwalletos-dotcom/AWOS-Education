@@ -1,12 +1,122 @@
 // 교육(종합 교보재) 메뉴 트리. 메뉴를 고치려면 이 파일만 고친다 — 레일 · 홈 · 주소가 함께 바뀐다.
 // 화면을 만들면 screens.ts 에 올린다. 올리기 전까지는 plan 이 자리 화면에 보인다.
-import { BookOpenCheck, ClipboardCheck, MapPinned, MonitorPlay, Plane, RadioTower } from 'lucide-react'
+import { BookOpen, BookOpenCheck, ClipboardCheck, MapPinned, MonitorPlay, Plane, RadioTower } from 'lucide-react'
 
 import type { MenuGroup } from './shell/types'
 
 export const MODULE_DESC = '비행교육원 교관과 학생이 함께 쓰는 교보재'
 
 export const MENU: MenuGroup[] = [
+  {
+    id: 'ppl',
+    label: 'PPL 이론과정',
+    desc: '자가용 조종사 이론 — FAA PHAK(FAA-H-8083-25) 장별 한국어 교재',
+    icon: BookOpen,
+    items: [
+      {
+        id: 'ch01',
+        label: '1장 비행 입문',
+        desc: 'PHAK 01 · Introduction to Flying',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch02',
+        label: '2장 항공 의사결정',
+        desc: 'PHAK 02 · Aeronautical Decision-Making',
+        plan: ['PHAK 원문 대응 한국어 교재'],
+      },
+      {
+        id: 'ch03',
+        label: '3장 항공기 구조',
+        desc: 'PHAK 03 · Aircraft Construction',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch04',
+        label: '4장 비행의 원리',
+        desc: 'PHAK 04 · Principles of Flight',
+        plan: ['PHAK 원문 대응 한국어 교재'],
+      },
+      {
+        id: 'ch05',
+        label: '5장 비행 공기역학',
+        desc: 'PHAK 05 · Aerodynamics of Flight',
+        plan: ['PHAK 원문 대응 한국어 교재'],
+      },
+      {
+        id: 'ch06',
+        label: '6장 조종면',
+        desc: 'PHAK 06 · Flight Controls',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch07',
+        label: '7장 항공기 계통',
+        desc: 'PHAK 07 · Aircraft Systems',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch08',
+        label: '8장 비행 계기',
+        desc: 'PHAK 08 · Flight Instruments',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch09',
+        label: '9장 비행교범과 서류',
+        desc: 'PHAK 09 · Flight Manuals and Other Documents',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch10',
+        label: '10장 중량과 평형',
+        desc: 'PHAK 10 · Weight and Balance',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch11',
+        label: '11장 항공기 성능',
+        desc: 'PHAK 11 · Aircraft Performance',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch12',
+        label: '12장 기상 이론',
+        desc: 'PHAK 12 · Weather Theory',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch13',
+        label: '13장 항공 기상 서비스',
+        desc: 'PHAK 13 · Aviation Weather Services',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch14',
+        label: '14장 공항 운영',
+        desc: 'PHAK 14 · Airport Operations',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch15',
+        label: '15장 공역',
+        desc: 'PHAK 15 · Airspace',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch16',
+        label: '16장 항법',
+        desc: 'PHAK 16 · Navigation',
+        plan: ['한국어 교재 준비 중'],
+      },
+      {
+        id: 'ch17',
+        label: '17장 항공 의학',
+        desc: 'PHAK 17 · Aeromedical Factors',
+        plan: ['한국어 교재 준비 중'],
+      },
+    ],
+  },
   {
     id: 'g1000',
     label: 'G1000 Trainer',

@@ -1,5 +1,6 @@
-// AWOS 기관 대시보드와 같은 틀 — 흰 머리 + 왼쪽 메뉴 레일(1024px 이상) + 오른쪽 본문.
-// 좁은 화면은 가로 알약 한 줄(홈 · 지금 묶음 · 지금 화면) + [전체 메뉴].
+// AWOS 신UI(v902 데스크톱 새 화면)와 같은 틀.
+//  · 1024px 이상: 머리줄 없음. 왼쪽 메뉴 맨 위에 로고 · 모듈, 가운데 줄 목록(menu-flat), 맨 아래 AWOS 앱 · 로그인. 직각 정돈(html.awos-square).
+//  · 좁은 화면: 흰 머리 + 가로 알약 한 줄(홈 · 지금 묶음 · 지금 화면) + [전체 메뉴] — 앱과 같다.
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useParams } from 'react-router-dom'
 import { ChevronDown, LayoutGrid, Menu } from 'lucide-react'
@@ -43,7 +44,7 @@ export function AppShell() {
 
   return (
     <div className="awos-shell awos-admin min-h-screen font-body">
-      <header ref={headerRef} className="sticky top-0 z-50 border-b border-[#E6EBF2] bg-white">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-[#E6EBF2] bg-white lg:hidden">
         <div className="flex w-full items-center justify-between gap-2 px-4 py-2.5 sm:px-6 lg:py-3">
           <div className="flex min-w-0 items-center gap-3">
             <Link
@@ -85,10 +86,23 @@ export function AppShell() {
       <main>
         <div className="menu-rail-layout">
           <section
-            style={{ top: headerHeight, ['--rail-min' as string]: `calc(100svh - ${headerHeight}px)` }}
-            className="menu-rail sticky z-30 border-b border-[#E6EBF2] bg-white lg:border-b-0 lg:border-r"
+            style={{ top: headerHeight, ['--rail-min' as string]: `calc(100svh - ${headerHeight}px)`, ['--rail-max' as string]: `calc(100svh - ${headerHeight}px)` }}
+            className="menu-rail sticky z-30 border-b border-[#E6EBF2] bg-white lg:flex lg:flex-col lg:border-b-0 lg:border-r"
           >
-            <div className="w-full px-3">
+            {/* 신UI — 머리줄에 있던 로고 · 모듈이 메뉴 맨 위로 */}
+            <div className="hidden shrink-0 border-b border-[#E6EBF2] lg:block">
+              <div className="flex items-center gap-2 px-4 py-3">
+                <Link to="/" title={`${MODULE.title} 첫 화면으로`} className={`min-w-0 whitespace-nowrap font-display text-[16px] font-extrabold tracking-tight text-[#0F172A] hover:opacity-80 ${FOCUS}`}>
+                  Aviation Wallet <span className="text-[#2563EB]">OS</span>
+                </Link>
+                <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-1 text-[12px] font-bold text-[#334155]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+                  {MODULE.name}
+                </span>
+              </div>
+              {account.name && <p className="truncate px-4 pb-3 text-[12.5px] text-[#64748B]">{account.name}님</p>}
+            </div>
+            <div className="w-full px-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
               {/* 좁은 화면 — 홈 · 지금 묶음 · 지금 화면 + [전체 메뉴] */}
               <nav
                 aria-label={`${MODULE.name} 메뉴`}
@@ -140,8 +154,8 @@ export function AppShell() {
               )}
 
               {/* 넓은 화면 — 접는 묶음 */}
-              <nav aria-label={`${MODULE.name} 메뉴`} className="hidden py-3 lg:block">
-                <NavLink to="/" end className={`awos-nav-item mb-1 !font-bold ${FOCUS}`}>
+              <nav aria-label={`${MODULE.name} 메뉴`} className="menu-flat hidden lg:block">
+                <NavLink to="/" end className={`awos-nav-item !font-bold ${FOCUS}`}>
                   <span className="truncate">홈</span>
                 </NavLink>
                 {MENU.map((g) => {
@@ -152,7 +166,7 @@ export function AppShell() {
                         type="button"
                         aria-expanded={open}
                         onClick={() => setOpenGroup((cur) => (cur === g.id ? null : g.id))}
-                        className={`awos-nav-group mt-1 ${FOCUS}`}
+                        className={`awos-nav-group ${FOCUS}`}
                       >
                         <span className="truncate">{g.label}</span>
                         <ChevronDown className={`ml-auto h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden={true} />
@@ -170,6 +184,19 @@ export function AppShell() {
                   )
                 })}
               </nav>
+            </div>
+            {/* 신UI — 머리줄에 있던 AWOS 앱 · 로그인이 메뉴 맨 아래로 */}
+            <div className="mt-auto hidden shrink-0 border-t border-[#E6EBF2] px-3 lg:block">
+              <div className="menu-flat">
+                <a href={`${AWOS_ORIGIN}/`} className="awos-nav-item">
+                  AWOS 앱으로
+                </a>
+                {account.status === 'guest' && (
+                  <a href={`${AWOS_ORIGIN}/login`} className="awos-nav-item">
+                    로그인
+                  </a>
+                )}
+              </div>
             </div>
           </section>
 
