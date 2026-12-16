@@ -9,6 +9,7 @@ const g1000 = lazy(() => import('./features/g1000/G1000Trainer'))
 export const SCREENS: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
   // PPL 이론과정 — 한국어 교재가 있는 장만 올린다(public/courses/ppl/phak-XX.html)
   'ppl/ch02': phak,
+  'ppl/ch03': phak,
   'ppl/ch04': phak,
   'ppl/ch05': phak,
   'ppl/ch06': phak,

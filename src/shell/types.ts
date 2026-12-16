@@ -13,9 +13,20 @@ export interface MenuItem {
   awos?: string[]
 }
 
+/** 메뉴 큰 구분 — 이론 학습 · 차트 해독 · 절차 연습 (+ 관리) */
+export type SectionId = 'theory' | 'chart' | 'procedure' | 'admin'
+
+export const SECTIONS: { id: SectionId; label: string; desc: string }[] = [
+  { id: 'theory', label: '이론 학습', desc: '교재로 원리를 익힌다' },
+  { id: 'chart', label: '차트 해독', desc: '차트와 실제 비행장을 맞춰 읽는다' },
+  { id: 'procedure', label: '절차 연습', desc: '읽은 절차를 손으로 해 본다' },
+  { id: 'admin', label: '관리', desc: '교재와 배정' },
+]
+
 /** 메뉴 묶음 */
 export interface MenuGroup {
   id: string
+  section: SectionId
   label: string
   desc: string
   icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>

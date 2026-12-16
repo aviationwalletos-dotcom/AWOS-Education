@@ -1,4 +1,5 @@
-// 교육(종합 교보재) 메뉴 트리. 메뉴를 고치려면 이 파일만 고친다 — 레일 · 홈 · 주소가 함께 바뀐다.
+// 교육(종합 교보재) 메뉴 트리. 큰 구분(section)은 이론 학습 · 차트 해독 · 절차 연습 · 관리 — shell/types.ts 의 SECTIONS.
+// 메뉴를 고치려면 이 파일만 고친다 — 레일 · 홈 · 주소가 함께 바뀐다.
 // 화면을 만들면 screens.ts 에 올린다. 올리기 전까지는 plan 이 자리 화면에 보인다.
 import { BookOpen, BookOpenCheck, ClipboardCheck, MapPinned, MonitorPlay, Plane, RadioTower } from 'lucide-react'
 
@@ -9,6 +10,7 @@ export const MODULE_DESC = '비행교육원 교관과 학생이 함께 쓰는 �
 export const MENU: MenuGroup[] = [
   {
     id: 'ppl',
+    section: 'theory',
     label: 'PPL 이론과정',
     desc: '자가용 조종사 이론 — FAA PHAK(FAA-H-8083-25) 장별 한국어 교재',
     icon: BookOpen,
@@ -29,7 +31,7 @@ export const MENU: MenuGroup[] = [
         id: 'ch03',
         label: '3장 항공기 구조',
         desc: 'PHAK 03 · Aircraft Construction',
-        plan: ['한국어 교재 준비 중'],
+        plan: ['PHAK 원문 대응 한국어 교재'],
       },
       {
         id: 'ch04',
@@ -118,7 +120,76 @@ export const MENU: MenuGroup[] = [
     ],
   },
   {
+    id: 'navaids',
+    section: 'theory',
+    label: 'Navaids',
+    desc: '항행안전시설 이해와 계기 읽기',
+    icon: RadioTower,
+    items: [
+      {
+        id: 'vor',
+        label: 'VOR',
+        desc: '방위 읽기와 Radial 따라가기',
+        plan: ['CDI · TO/FROM 읽기', 'Radial 진입과 추적'],
+      },
+      {
+        id: 'dme',
+        label: 'DME',
+        desc: '거리 읽기와 DME Arc',
+        plan: ['경사 거리 이해', 'DME Arc 비행'],
+      },
+      {
+        id: 'ils',
+        label: 'ILS',
+        desc: 'Localizer 와 Glide Slope',
+        plan: ['Localizer · Glide Slope 읽기', '접근 따라가기'],
+      },
+      {
+        id: 'gnss',
+        label: 'GPS · RNAV',
+        desc: 'GPS 항법과 RNAV 절차',
+        plan: ['Direct-To · 비행계획', 'RNAV 접근 따라가기'],
+      },
+    ],
+  },
+  {
+    id: 'local',
+    section: 'chart',
+    label: '비행장 · 공역 차트',
+    desc: 'AD Chart와 실제 비행장 · 공역을 맞춰 읽기',
+    icon: MapPinned,
+    items: [
+      {
+        id: 'airport',
+        label: '비행장 · 장주',
+        desc: '정석비행장(RKPD) 3D — 표지를 누르면 뜻과 근거가 나온다',
+        plan: ['활주로 · 유도로 · 주기장', '장주 경로와 고도'],
+        awos: ['기관 설정으로 교육원마다 다른 내용을 보여 준다'],
+      },
+      {
+        id: 'area',
+        label: '훈련 공역',
+        desc: '공역 경계와 고도',
+        plan: ['공역 경계 · 고도 · 참조점', '공역별 주의 사항'],
+        awos: ['AWOS 에 등록된 기관 공역을 지도로 받는다'],
+      },
+      {
+        id: 'departure-arrival',
+        label: '출항 · 입항 절차',
+        desc: '공역까지 가고 돌아오는 길',
+        plan: ['출항 · 입항 경로와 보고 지점', '절차 그림'],
+      },
+      {
+        id: 'radio',
+        label: '교신',
+        desc: '구간별 표준 교신',
+        plan: ['구간별 교신 예문', '따라 말하기 연습'],
+      },
+    ],
+  },
+  {
     id: 'g1000',
+    section: 'procedure',
     label: 'G1000 Trainer',
     desc: 'C172S NAV III 기준 G1000 조작 연습',
     icon: MonitorPlay,
@@ -172,6 +243,7 @@ export const MENU: MenuGroup[] = [
   },
   {
     id: 'maneuver',
+    section: 'procedure',
     label: 'Maneuver',
     desc: '과정별 기동 절차와 수행 기준',
     icon: Plane,
@@ -206,6 +278,7 @@ export const MENU: MenuGroup[] = [
   },
   {
     id: 'preflight',
+    section: 'procedure',
     label: 'Pre-flight',
     desc: '비행 전 확인',
     icon: ClipboardCheck,
@@ -239,74 +312,9 @@ export const MENU: MenuGroup[] = [
     ],
   },
   {
-    id: 'local',
-    label: 'Local Procedure',
-    desc: '교육원 · 비행장별 절차',
-    icon: MapPinned,
-    items: [
-      {
-        id: 'airport',
-        label: '비행장 · 장주',
-        desc: '정석비행장(RKPD) 3D — 표지를 누르면 뜻과 근거가 나온다',
-        plan: ['활주로 · 유도로 · 주기장', '장주 경로와 고도'],
-        awos: ['기관 설정으로 교육원마다 다른 내용을 보여 준다'],
-      },
-      {
-        id: 'area',
-        label: '훈련 공역',
-        desc: '공역 경계와 고도',
-        plan: ['공역 경계 · 고도 · 참조점', '공역별 주의 사항'],
-        awos: ['AWOS 에 등록된 기관 공역을 지도로 받는다'],
-      },
-      {
-        id: 'departure-arrival',
-        label: '출항 · 입항 절차',
-        desc: '공역까지 가고 돌아오는 길',
-        plan: ['출항 · 입항 경로와 보고 지점', '절차 그림'],
-      },
-      {
-        id: 'radio',
-        label: '교신',
-        desc: '구간별 표준 교신',
-        plan: ['구간별 교신 예문', '따라 말하기 연습'],
-      },
-    ],
-  },
-  {
-    id: 'navaids',
-    label: 'Navaids',
-    desc: '항행안전시설 이해와 계기 읽기',
-    icon: RadioTower,
-    items: [
-      {
-        id: 'vor',
-        label: 'VOR',
-        desc: '방위 읽기와 Radial 따라가기',
-        plan: ['CDI · TO/FROM 읽기', 'Radial 진입과 추적'],
-      },
-      {
-        id: 'dme',
-        label: 'DME',
-        desc: '거리 읽기와 DME Arc',
-        plan: ['경사 거리 이해', 'DME Arc 비행'],
-      },
-      {
-        id: 'ils',
-        label: 'ILS',
-        desc: 'Localizer 와 Glide Slope',
-        plan: ['Localizer · Glide Slope 읽기', '접근 따라가기'],
-      },
-      {
-        id: 'gnss',
-        label: 'GPS · RNAV',
-        desc: 'GPS 항법과 RNAV 절차',
-        plan: ['Direct-To · 비행계획', 'RNAV 접근 따라가기'],
-      },
-    ],
-  },
-  {
     id: 'manage',
-    label: '관리',
+    section: 'admin',
+    label: '교재 · 배정',
     desc: '교재 등록과 배포',
     icon: BookOpenCheck,
     items: [

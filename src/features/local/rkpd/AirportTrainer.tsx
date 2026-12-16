@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { X } from 'lucide-react'
 
+import { markSeen } from '../../../lib/progress'
 import { MARKS, STATUS_LABEL } from './data'
 import { createAirportScene } from './scene'
 import type { MarkInfo, MarkStatus } from './data'
@@ -45,6 +46,7 @@ export default function AirportTrainer() {
 
   useEffect(() => {
     sceneRef.current?.select(pick?.id ?? null)
+    if (pick?.id) markSeen('local/airport', pick.id, MARKS.length)
   }, [pick?.id])
 
   useEffect(() => {

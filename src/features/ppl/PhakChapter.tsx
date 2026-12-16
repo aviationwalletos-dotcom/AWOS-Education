@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
+import { markSeen } from '../../lib/progress'
+
 interface Slide {
   kind: 'cover' | 'step' | 'quiz'
   /** 단계 목록에 보이는 짧은 이름 */
@@ -143,9 +145,11 @@ export default function PhakChapter() {
 
   useEffect(() => {
     apply(idx, slides)
+    const cur = slides[idx]
+    if (cur) markSeen(`ppl/${itemId}`, `${cur.kind}-${cur.key}`, slides.length)
     const top = topRef.current
     if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: 'start' })
-  }, [idx, slides, apply])
+  }, [idx, slides, apply, itemId])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

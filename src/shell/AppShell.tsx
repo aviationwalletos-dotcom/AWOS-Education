@@ -9,7 +9,7 @@ import { useAwosAccount } from '../lib/useAwosAccount'
 import { MENU } from '../menu'
 import { AWOS_ORIGIN, MODULE } from '../module'
 import { MenuSheet } from './MenuSheet'
-import { findGroup, findItem } from './types'
+import { SECTIONS, findGroup, findItem } from './types'
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky'
 
@@ -137,17 +137,22 @@ export function AppShell() {
                     <Link to="/" className={pill(location.pathname === '/')}>
                       홈
                     </Link>
-                    {MENU.map((g) => (
-                      <section key={g.id}>
-                        <p className="mb-1.5 text-[12px] font-bold text-[#64748B]">{g.label}</p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {g.items.map((it) => (
-                            <Link key={it.id} to={`/${g.id}/${it.id}`} className={pill(current?.group.id === g.id && current.item.id === it.id)}>
-                              {it.label}
-                            </Link>
-                          ))}
-                        </div>
-                      </section>
+                    {SECTIONS.map((sec) => (
+                      <div key={sec.id} className="space-y-3 border-t border-[#EEF2F7] pt-3">
+                        <p className="text-[12px] font-extrabold tracking-wide text-[#2563EB]">{sec.label}</p>
+                        {MENU.filter((g) => g.section === sec.id).map((g) => (
+                          <section key={g.id}>
+                            <p className="mb-1.5 text-[12px] font-bold text-[#64748B]">{g.label}</p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {g.items.map((it) => (
+                                <Link key={it.id} to={`/${g.id}/${it.id}`} className={pill(current?.group.id === g.id && current.item.id === it.id)}>
+                                  {it.label}
+                                </Link>
+                              ))}
+                            </div>
+                          </section>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 </MenuSheet>
@@ -158,31 +163,36 @@ export function AppShell() {
                 <NavLink to="/" end className={`awos-nav-item !font-bold ${FOCUS}`}>
                   <span className="truncate">홈</span>
                 </NavLink>
-                {MENU.map((g) => {
-                  const open = openGroup === g.id
-                  return (
-                    <React.Fragment key={g.id}>
-                      <button
-                        type="button"
-                        aria-expanded={open}
-                        onClick={() => setOpenGroup((cur) => (cur === g.id ? null : g.id))}
-                        className={`awos-nav-group ${FOCUS}`}
-                      >
-                        <span className="truncate">{g.label}</span>
-                        <ChevronDown className={`ml-auto h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden={true} />
-                      </button>
-                      <div className={`menu-group ${open ? '' : 'is-collapsed'}`} inert={!open}>
-                        <div className="flex flex-col gap-0.5">
-                          {g.items.map((it) => (
-                            <NavLink key={it.id} to={`/${g.id}/${it.id}`} className={`awos-nav-item !pl-6 ${FOCUS}`}>
-                              <span className="truncate">{it.label}</span>
-                            </NavLink>
-                          ))}
-                        </div>
-                      </div>
-                    </React.Fragment>
-                  )
-                })}
+                {SECTIONS.map((sec) => (
+                  <React.Fragment key={sec.id}>
+                    <p className="menu-sec">{sec.label}</p>
+                    {MENU.filter((g) => g.section === sec.id).map((g) => {
+                      const open = openGroup === g.id
+                      return (
+                        <React.Fragment key={g.id}>
+                          <button
+                            type="button"
+                            aria-expanded={open}
+                            onClick={() => setOpenGroup((cur) => (cur === g.id ? null : g.id))}
+                            className={`awos-nav-group ${FOCUS}`}
+                          >
+                            <span className="truncate">{g.label}</span>
+                            <ChevronDown className={`ml-auto h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden={true} />
+                          </button>
+                          <div className={`menu-group ${open ? '' : 'is-collapsed'}`} inert={!open}>
+                            <div className="flex flex-col gap-0.5">
+                              {g.items.map((it) => (
+                                <NavLink key={it.id} to={`/${g.id}/${it.id}`} className={`awos-nav-item !pl-6 ${FOCUS}`}>
+                                  <span className="truncate">{it.label}</span>
+                                </NavLink>
+                              ))}
+                            </div>
+                          </div>
+                        </React.Fragment>
+                      )
+                    })}
+                  </React.Fragment>
+                ))}
               </nav>
             </div>
             {/* 신UI — 머리줄에 있던 AWOS 앱 · 로그인이 메뉴 맨 아래로 */}
